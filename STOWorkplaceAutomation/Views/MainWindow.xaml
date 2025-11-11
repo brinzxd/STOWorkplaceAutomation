@@ -1,0 +1,140 @@
+﻿<Window x:Class="STOWorkplaceAutomation.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Автоматизация работы СТО" 
+        Height="700" 
+        Width="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="#F5F5F5">
+
+    <!-- Стили -->
+    <Window.Resources>
+        <Style x:Key="MenuButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                           BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="Center"
+                                        Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#34495E"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левое меню -->
+        <Border Grid.Column="0" Background="#2C3E50" BorderThickness="0,0,1,0" BorderBrush="#34495E">
+            <StackPanel>
+                <!-- Заголовок -->
+                <Border Background="#1A252F" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="СТО" 
+                                  FontSize="32" 
+                                  FontWeight="Bold" 
+                                  Foreground="White"
+                                  HorizontalAlignment="Center"/>
+                        <TextBlock Text="Система управления" 
+                                  FontSize="12" 
+                                  Foreground="#BDC3C7"
+                                  HorizontalAlignment="Center"
+                                  Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Пользователь -->
+                <Border Background="#34495E" Padding="15" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="👤 Администратор" 
+                                  FontSize="14" 
+                                  Foreground="White"
+                                  FontWeight="SemiBold"/>
+                        <TextBlock Text="admin" 
+                                  FontSize="12" 
+                                  Foreground="#BDC3C7"
+                                  Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Пункты меню -->
+                <Button Content="📋 Каталог услуг" 
+                       Click="MenuButton_Click" 
+                       Tag="Services"
+                       Style="{StaticResource MenuButtonStyle}"/>
+
+                <Button Content="🔧 Каталог запчастей" 
+                       Click="MenuButton_Click" 
+                       Tag="Parts"
+                       Style="{StaticResource MenuButtonStyle}"/>
+
+                <Button Content="📝 Заказ-наряды" 
+                       Click="MenuButton_Click" 
+                       Tag="Orders"
+                       Style="{StaticResource MenuButtonStyle}"/>
+
+                <Button Content="👥 Клиенты" 
+                       Click="MenuButton_Click" 
+                       Tag="Clients"
+                       Style="{StaticResource MenuButtonStyle}"/>
+
+                <Button Content="📞 Заявки" 
+                       Click="MenuButton_Click" 
+                       Tag="Requests"
+                       Style="{StaticResource MenuButtonStyle}"/>
+
+                <Button Content="📦 Склад" 
+                       Click="MenuButton_Click" 
+                       Tag="Stock"
+                       Style="{StaticResource MenuButtonStyle}"/>
+
+                <Button Content="📊 Отчёты" 
+                       Click="MenuButton_Click" 
+                       Tag="Reports"
+                       Style="{StaticResource MenuButtonStyle}"/>
+
+                <Button Content="⚙️ Настройки" 
+                       Click="MenuButton_Click" 
+                       Tag="Settings"
+                       Style="{StaticResource MenuButtonStyle}"/>
+
+                <!-- Кнопка выхода внизу -->
+                <Button Content="🚪 Выход" 
+                       Click="LogoutButton_Click"
+                       Style="{StaticResource MenuButtonStyle}"
+                       Background="#E74C3C"
+                       Margin="10,50,10,20"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Правая область контента -->
+        <Frame x:Name="ContentFrame" 
+              Grid.Column="1" 
+              NavigationUIVisibility="Hidden"
+              Background="White"/>
+    </Grid>
+
+    
+</Window>
